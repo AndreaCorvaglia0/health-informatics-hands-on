@@ -10,7 +10,7 @@ Facts:
 - weights file: lung_segmenter.pth, saved with torch.save(model.state_dict(), ...). It holds the numbers only:
   to load it you must build the same UNet first, then model.load_state_dict(torch.load(path, map_location="cpu")), then model.eval()
 - the app must prepare the image exactly as in training: Hounsfield window -1000..400 to 0..1, resize to 256 x 256
-- requirements.txt pins versions (torch==2.5.1, monai==1.6.1, streamlit, nibabel); CPU build of PyTorch
+- requirements.txt pins versions (torch==2.9.1, monai==1.6.2, streamlit, nibabel); CPU build of PyTorch
 - the app: Streamlit, one Python file app.py; upload a NIfTI slice, see slice, mask, overlay, lung area in cm2
   (361 cm2 on the sample), optional Dice if a reference mask is uploaded
 - experiment table of notebook 04 (validation Dice): baseline 0.843; another seed 0.835; Dice + CE loss 0.828; augmentation 0.858
