@@ -88,8 +88,11 @@ STEP 8 (noise) 15 min, STEP 9 (two guided experiments, then free ones) from one 
 5. **Check the names of buttons and menus** in `SETUP.md` and `webapp/README.md` against the current Kaggle,
    VS Code and Streamlit Cloud screens. They were written from the documentation, not from the screens.
 6. **Publish the reference app once** (`solutions/app.py` renamed `app.py`, with your model) on Streamlit
-   Community Cloud. This confirms that the CPU-only PyTorch line in `requirements.txt` works there.
-7. **Build the Docker image once** on your laptop. It was never built while preparing the material.
+   Community Cloud. The installation of `requirements.txt` was tested as Community Cloud does it (uv, Python
+   3.12), the real publication was not.
+7. **Docker in class.** The image builds and runs (tested on 9 December 2026). Docker Hub limits anonymous
+   downloads to 100 every 6 hours per internet address, and the whole classroom shares one: ask the students
+   who use Docker to sign in to Docker Desktop with a free account, or keep Docker as your demonstration.
 8. **Ask who has a Mac with an Intel processor.** Recent PyTorch versions have no installer for it:
    those students work in pairs on day 5.
 9. Remind the students: Kaggle phone verification before day 1, setup part C before day 5.
@@ -116,8 +119,9 @@ Days 2 - 4
   that the masks are automatic and what that means for the numbers.
 
 Day 5
-- Virtual environment not active (no `(.venv)` in the terminal): `streamlit` is not found.
-- On Windows, the "execution policy" error when activating: the fix is in the troubleshooting table of the guide.
+- `uv` not recognised right after installing it: the terminal (or VS Code) must be closed and opened again.
+- `streamlit run app.py` without `uv run` in front: `streamlit` is not found.
+- `uv run` launched outside the folder `lung-app`: `Failed to spawn: streamlit`.
 - The network in `app.py` different from the one trained: error when loading the weights.
 - `.venv` pushed to GitHub: only if they removed `.gitignore`.
 
@@ -163,6 +167,9 @@ Everything was run on a computer without GPU, on the full dataset (888 patients,
 | Notebook 04 (solution) | 34 minutes on CPU for six trainings (masks of the radiologists). Baseline validation Dice 0.833, second seed 0.827 (noise 0.006), DiceCE loss 0.821, augmentation 0.866, final test Dice 0.852 on 178 nodules |
 | Notebook 05 (solution) | run on a smaller sample only (6 training scans: validation Dice 0.94 after 30 epochs) |
 | Web app | the completed app runs with the trained model: upload, three pictures, area, Dice. The student `app.py` runs as it is, with nothing filled in |
+| Web app, end to end (9 December 2026) | notebook 03 run on the Kaggle dataset, model downloaded and loaded in the app (saved with a newer PyTorch than the app's: no problem). `case_0010` gives 361 cm² and Dice 0.996 with the spare model. Installation with uv and Python 3.12 as in the guide, a few seconds with the packages already downloaded |
+| Docker | `docker build` and `docker run` of the finished app: the container answers on port 8501 and segments correctly. Image about 2 GB |
+| Community Cloud installation | `requirements.txt` installed with uv and Python 3.12, as Community Cloud does. The app uses about 265 MB of memory |
 | Handbook | compiles with pdflatex, 28 pages; figures made from the full dataset and the spare model |
 | Student notebooks | every cell is valid Python. They were not completed by hand as a student would |
 
@@ -170,7 +177,7 @@ Everything was run on a computer without GPU, on the full dataset (888 patients,
 
 The extra module (`extra_multimodal/`): solution notebook run on CPU in about one minute, AUCs as in its README; student version checked for syntax only.
 
-Not tested: a GPU, Kaggle itself, the deploy on Streamlit Community Cloud, the Docker build, the GitHub steps.
+Not tested: a GPU, Kaggle itself, the real publication on Streamlit Community Cloud, the GitHub steps.
 
 **About the nodule experiments.** The gains are small: the best of the guided experiments improves the
 baseline by 0.03. They are readable because the noise between two runs is about 0.01, but do not promise

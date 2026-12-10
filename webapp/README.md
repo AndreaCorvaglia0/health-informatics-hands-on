@@ -13,7 +13,7 @@ lungs found by **your** model, and you publish it on the internet.
 | 6 | Publish the app | 20 min |
 | 7 | Docker | 20 min |
 
-Before you start: part C of `SETUP.md` must be done (Python, VS Code, Git).
+Before you start: part C of `SETUP.md` must be done (uv, VS Code, Git).
 
 Do the parts in order. Each one ends with a check.
 
@@ -44,39 +44,41 @@ lung-app
 A **virtual environment** is a private copy of Python for this project. The packages we install go there and
 do not touch the rest of your computer. It is a folder called `.venv` inside the project.
 
+We create it with **uv**, the program you installed in part C of `SETUP.md`. The commands are the same on
+Windows and macOS.
+
 1. In VS Code open the terminal: **Terminal -> New Terminal**. It opens at the bottom, already inside `lung-app`.
-2. Create the environment:
-
-   | Windows | macOS / Linux |
-   |---|---|
-   | `python -m venv .venv` | `python3 -m venv .venv` |
-
-3. Activate it:
-
-   | Windows | macOS / Linux |
-   |---|---|
-   | `.venv\Scripts\activate` | `source .venv/bin/activate` |
-
-   Check: the line of the terminal now starts with `(.venv)`.
-
-4. Install the packages listed in `requirements.txt`:
+2. Create the environment with Python 3.12:
 
    ```
-   pip install -r requirements.txt
+   uv venv --python 3.12
+   ```
+
+   Check: the folder `.venv` appears in the left panel of VS Code. uv also prints a line "Activate with: ...":
+   you can ignore it (see below).
+
+3. Install the packages listed in `requirements.txt`:
+
+   ```
+   uv pip install -r requirements.txt
    ```
 
    It takes a few minutes: PyTorch is about 200 MB.
 
-Check: `pip list` shows `torch`, `monai` and `streamlit`.
+Check: `uv pip list` shows `torch`, `monai` and `streamlit`.
 
-Every time you open a new terminal you must activate the environment again (point 3).
+You do not need to "activate" the environment: every command that starts with `uv run` uses `.venv` by itself.
+
+**uv and pip.** In most tutorials you will find `python -m venv .venv` and `pip install`. It is the same thing:
+`uv venv` creates the same `.venv` folder, and `uv pip` takes the same commands as `pip`. uv is only faster
+and also installs Python.
 
 ## 3. Run the app
 
-1. In the terminal, with `(.venv)` active:
+1. In the terminal:
 
    ```
-   streamlit run app.py
+   uv run streamlit run app.py
    ```
 
 2. The browser opens the address `http://localhost:8501`.
@@ -182,7 +184,8 @@ Linux, Python, the libraries, your model. A **container** is an image that is ru
 the same way on any computer that has Docker. This is how software is installed in hospitals.
 
 The recipe to build the image is the file `Dockerfile`. Open it: it has seven instructions, each one explained
-by a comment.
+by a comment. They are the steps you did by hand in parts 1 to 3. Inside the image the packages are installed
+with `pip`, the classic tool, from the same `requirements.txt`.
 
 If Docker Desktop works on your laptop (part C4 of the setup):
 
@@ -219,9 +222,9 @@ If Docker does not work on your laptop, follow the teacher's demonstration.
 
 | Problem | What to do |
 |---|---|
-| `python` is not recognised (Windows) | Python is not in the PATH: install it again and tick "Add python.exe to PATH". |
-| `.venv\Scripts\activate` gives a red error about "execution policy" (Windows) | Type `Set-ExecutionPolicy -Scope Process RemoteSigned`, press Enter, then activate again. |
-| `streamlit` is not recognised | The environment is not active: you do not see `(.venv)`. Activate it (part 2, point 3). |
+| `uv` is not recognised | Close the terminal (or VS Code) and open it again. If it still fails, install uv again (`SETUP.md`, C1). |
+| `streamlit` is not recognised | You typed `streamlit run app.py` without `uv run` in front. |
+| `No virtual environment found` or `Failed to spawn: streamlit` | You are not in the folder `lung-app`, or part 2 is not done. |
 | `FileNotFoundError: lung_segmenter.pth` | The model is not in the folder `lung-app`, or it has another name. |
 | `Error(s) in loading state_dict` | The network in `app.py` is not the same as in the notebook: check `channels`, `strides` and the three numbers of STEP 2. |
 | The prediction is empty or wrong | The preprocessing is not the same as in the training: compare STEP 3 with STEP 13 of the notebook. |
@@ -231,6 +234,7 @@ If Docker does not work on your laptop, follow the teacher's demonstration.
 ## To go further
 
 - Streamlit documentation: https://docs.streamlit.io/
+- uv: https://docs.astral.sh/uv/
 - Python virtual environments: https://docs.python.org/3/library/venv.html
 - GitHub, first steps: https://docs.github.com/en/get-started/start-your-journey/hello-world
 - Git cheat sheet: https://education.github.com/git-cheat-sheet-education.pdf

@@ -100,18 +100,42 @@ If you turned the GPU on, it also prints `GPU: OK`.
 Install four programs. After each one there is a check: do not skip it.
 If a check fails, write down the message and ask a teacher on day 4. Do not arrive on day 5 without this part done.
 
-### C1. Python 3.12
+### C1. uv and Python 3.12
 
-1. Download the installer of Python **3.12** from https://www.python.org/downloads/
-2. Run it. **On Windows tick "Add python.exe to PATH"** on the first screen, then click Install Now.
+**uv** is a small program that installs Python and the packages of a project. You do not need to install
+Python yourself: uv does it.
 
-Check: open a terminal (Windows: the program "PowerShell"; macOS: the program "Terminal") and type
+1. Open a terminal (Windows: the program "PowerShell"; macOS: the program "Terminal").
+2. Install uv. Copy the line for your system, paste it in the terminal and press Enter.
+
+   Windows:
+
+   ```
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+   macOS:
+
+   ```
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
+
+3. **Close the terminal and open a new one.** The new terminal knows the command `uv`, the old one does not.
+4. Install Python 3.12:
+
+   ```
+   uv python install 3.12
+   ```
+
+Check: type
 
 ```
-python --version
+uv run --python 3.12 python --version
 ```
 
-On macOS type `python3 --version`. The answer must start with `Python 3.12`.
+The answer must start with `Python 3.12`.
+
+If you have already installed Python 3.12 from python.org, keep it: uv uses it.
 
 ### C2. Visual Studio Code
 
